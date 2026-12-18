@@ -18,6 +18,12 @@ Testi, commenti e interfaccia in italiano. PHP puro, nessuna dipendenza (niente 
 `true` + `email` del cliente: va al cliente con CAME in copia. Registro in `uscite/registro.csv` (niente doppioni).
 Lavoro fatto nel mese (facoltativo): `lavori/<cliente>/<AAAA-MM>.md` (formato in `lavori/LEGGIMI.md`).
 
+## Report scritti a mano (resoconto/)
+Per i report che non sono il mensile automatico (sito nuovo, analisi, prima/dopo, resoconti di lavoro) c'è il modello
+`resoconto/` con lo stesso aspetto del mensile: `came.css` (colori e misure da `lib/impagina.php`, da tenere allineati),
+`modello.html` con tutti i componenti, `crea-pdf.sh` (Chrome, font da `risorse/`). Istruzioni in `resoconto/LEGGIMI.md`;
+la skill globale `report-came` (in ~/.claude/skills) lo fa usare a ogni report CAME. Deciso dall'utente il 18/12/2026.
+
 ## Server
 Hostinger, alias SSH `identia` (utente u745278502), cartella `~/report-clienti` fuori dai siti.
 `config.php` e `chiave-google.json` solo sul server (chiavi Claude e Brevo copiate da vetrina.si da `installa.sh`).

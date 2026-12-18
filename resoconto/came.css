@@ -1,0 +1,138 @@
+/* Stile dei report CAME Comunicazione: lo stesso del report mensile del sito (lib/impagina.php).
+   Misure in punti tipografici come nel motore PDF: pagina A4 595 x 842 pt, margine 56 pt.
+   Colori, font e proporzioni vanno tenuti allineati a lib/impagina.php: se cambia uno, cambia l'altro. */
+
+@font-face { font-family: 'Bricolage'; src: url('risorse/Bricolage-ExtraBold.ttf'); font-weight: 800; }
+@font-face { font-family: 'Bricolage'; src: url('risorse/Bricolage-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Inter Tight'; src: url('risorse/InterTight-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Inter Tight'; src: url('risorse/InterTight-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Space Mono'; src: url('risorse/SpaceMono-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Space Mono'; src: url('risorse/SpaceMono-Bold.ttf'); font-weight: 700; }
+
+:root {
+  --petrolio: #00596D; --ciano: #0092A9; --lime: #A4D233;
+  --inchiostro: #1E2A2E; --secondario: #4F5D62; --tenue: #8A979B;
+  --fondo: #EEF1EF; --fondo2: #F7F9F7; --linea: #DCE2E0;
+}
+
+/* ── Pagina: piè di pagina «CAME Comunicazione per <cliente>» + numero, come nel mensile.
+   Il nome del cliente si scrive nell'HTML del report (Chrome non legge testi della pagina nel piè):
+   <style>@page { @bottom-left { content: "CAME Comunicazione per Nome cliente"; } }</style> */
+@page {
+  size: A4; margin: 50pt 56pt 62pt;
+  @bottom-left  { font: 7.5pt 'Inter Tight'; color: #8A979B; vertical-align: top; padding-top: 22pt; }
+  @bottom-right { content: counter(page); font: 7.5pt 'Inter Tight'; color: #8A979B; vertical-align: top; padding-top: 22pt; }
+}
+@page copertina { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: 'Inter Tight', Arial, sans-serif; font-size: 10pt; line-height: 1.5; color: var(--inchiostro); }
+b, strong { font-weight: 700; }
+a { color: var(--ciano); text-decoration: none; }
+
+/* ── Copertina */
+.copertina { page: copertina; position: relative; width: 595pt; height: 842pt; background: var(--ciano); overflow: hidden; break-after: page; color: #fff; }
+.copertina .sopra { position: absolute; left: 0; top: 0; width: 595pt; height: 670pt; background: var(--petrolio); }
+.copertina .marchio { position: absolute; left: 56pt; top: 56pt; display: flex; align-items: center; gap: 16pt; }
+.copertina .marchio .tondo { width: 80pt; height: 80pt; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.copertina .marchio img { width: 72pt; height: 72pt; }
+.copertina .marchio b { display: block; font-size: 10.5pt; line-height: 1.3; }
+.copertina .marchio span { font-size: 8.5pt; }
+.copertina .etichetta { position: absolute; left: 56pt; top: 318pt; font-family: 'Space Mono'; font-size: 9pt; color: var(--lime); }
+.copertina h1 { position: absolute; left: 56pt; right: 56pt; top: 346pt; margin: 0; font-family: 'Bricolage'; font-weight: 800; font-size: 36pt; line-height: 42pt; letter-spacing: -0.2pt; }
+.copertina .cliente { position: absolute; left: 56pt; top: 492pt; font-size: 12.5pt; line-height: 18pt; }
+.copertina .barra { position: absolute; left: 56pt; top: 662pt; width: 130pt; height: 8pt; background: var(--lime); }
+.copertina .preparato { position: absolute; left: 56pt; top: 733pt; font-size: 9pt; line-height: 14pt; }
+
+/* ── Titoli */
+h2 { font-family: 'Bricolage'; font-weight: 800; font-size: 22pt; line-height: 1.15; color: var(--petrolio); margin: 0 0 8pt; break-after: avoid; }
+h2 + .sotto { font-size: 10pt; color: var(--secondario); margin: -2pt 0 14pt; max-width: 420pt; }
+.sezione { break-before: page; }
+.sezione.segue { break-before: auto; margin-top: 30pt; }
+h3 { font-family: 'Inter Tight'; font-weight: 700; font-size: 11.5pt; color: var(--inchiostro); margin: 22pt 0 6pt; break-after: avoid; }
+h3.grande { font-family: 'Bricolage'; font-weight: 700; font-size: 13pt; }
+p { margin: 0 0 9pt; }
+p.apertura { font-size: 11pt; line-height: 1.55; max-width: 443pt; }
+p.nota, .nota { font-size: 9pt; color: var(--secondario); line-height: 1.45; }
+p.fonte { font-size: 7.5pt; color: var(--tenue); line-height: 1.45; }
+ul, ol { margin: 0 0 10pt; padding-left: 16pt; }
+li { margin: 0 0 5pt; }
+li::marker { color: var(--ciano); }
+
+/* ── Tre numeri (In breve) */
+.kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12pt; margin: 16pt 0 18pt; break-inside: avoid; }
+.kpi > div { background: var(--fondo); border-radius: 6pt; border-top: 4pt solid var(--ciano); padding: 18pt 14pt 12pt; }
+.kpi > div:nth-child(3) { border-top-color: var(--lime); }
+.kpi b { display: block; font-family: 'Space Mono'; font-weight: 700; font-size: 22pt; line-height: 1; color: var(--petrolio); margin-bottom: 12pt; }
+.kpi span { display: block; font-size: 9pt; line-height: 1.45; color: var(--secondario); }
+
+/* ── Grafico a colonne nel riquadro */
+.grafico { background: var(--fondo2); border: 1pt solid var(--linea); border-radius: 8pt; padding: 20pt 20pt 14pt; margin: 0 0 22pt; break-inside: avoid; }
+.grafico .titolo { font-weight: 700; font-size: 11.5pt; margin-bottom: 4pt; }
+.grafico .sottotitolo { font-size: 8.5pt; color: var(--secondario); margin-bottom: 12pt; }
+.colonne { position: relative; display: flex; align-items: flex-end; height: 130pt; border-bottom: 0.8pt solid var(--inchiostro); gap: 8pt; }
+.colonne .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.colonne .val { font-family: 'Space Mono'; font-weight: 700; font-size: 9pt; color: var(--petrolio); margin-bottom: 4pt; white-space: nowrap; }
+.colonne .barra { width: 100%; background: var(--ciano); border-radius: 3pt 3pt 0 0; min-height: 2pt; }
+.colonne .col.evidenza .barra { background: var(--lime); }
+.colonne .col.vuota .val { font-family: 'Inter Tight'; font-weight: 400; color: var(--tenue); font-size: 8pt; margin-bottom: 18pt; }
+.colonne .media { position: absolute; left: 0; right: 0; border-top: 1pt dashed var(--tenue); }
+.colonne .media span { position: absolute; left: 0; top: -13pt; font-family: 'Space Mono'; font-size: 7.5pt; color: var(--secondario); background: var(--fondo2); padding-left: 4pt; }
+.etichette { display: flex; gap: 8pt; margin-top: 6pt; }
+.etichette span { flex: 1; text-align: center; font-size: 8.5pt; color: var(--secondario); }
+.etichette.mono span { font-family: 'Space Mono'; font-size: 8pt; color: var(--tenue); }
+.etichette.mono span.forte { color: var(--petrolio); font-weight: 700; }
+.grafico .nota { margin: 12pt 0 0; font-size: 8.5pt; }
+
+/* ── Righe «etichetta mono a sinistra + testo a destra» (lavoro fatto, consigli) */
+.righe { border-top: 0; margin: 0 0 12pt; }
+.righe > div { display: grid; grid-template-columns: 100pt 1fr; gap: 20pt; padding: 7pt 0 9pt; border-bottom: 1pt solid var(--linea); break-inside: avoid; }
+.righe > div > :first-child { font-family: 'Space Mono'; font-size: 8.5pt; line-height: 1.6; color: var(--ciano); }
+.righe > div > :last-child { font-size: 10pt; line-height: 1.5; }
+
+/* ── Scoperte numerate (Cosa ci dicono i dati) */
+.scoperte { list-style: none; padding: 0; counter-reset: n; margin: 6pt 0 12pt; }
+.scoperte > li { position: relative; padding-left: 36pt; margin: 0 0 18pt; counter-increment: n; break-inside: avoid; }
+.scoperte > li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 18pt; height: 18pt; border-radius: 50%; background: var(--ciano); color: #fff; font-weight: 700; font-size: 9pt; line-height: 18pt; text-align: center; }
+.scoperte > li > b:first-child { display: block; font-size: 11.5pt; margin-bottom: 3pt; }
+
+/* ── Barre orizzontali (Da dove arrivano le visite) */
+.barre { margin: 6pt 0 18pt; break-inside: avoid; }
+.barre > div { display: grid; grid-template-columns: 190pt 1fr 80pt; align-items: center; height: 19pt; font-size: 9.5pt; }
+.barre i { display: block; height: 11pt; background: var(--fondo); border-radius: 3pt; position: relative; }
+.barre i > i { position: absolute; left: 0; top: 0; height: 11pt; background: var(--ciano); }
+.barre span { text-align: right; font-family: 'Space Mono'; font-size: 8.5pt; color: var(--secondario); }
+
+/* ── Tabelle: intestazioni mono, numeri a destra, prima colonna di numeri in evidenza */
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 22pt; font-size: 9.5pt; }
+thead { display: table-header-group; }
+th { font-family: 'Space Mono'; font-weight: 400; font-size: 7.5pt; color: var(--tenue); text-align: left; padding: 0 6pt 5pt 0; vertical-align: bottom; }
+td { border-top: 1pt solid var(--linea); padding: 4pt 6pt 4pt 0; vertical-align: top; line-height: 1.4; }
+tr:last-child td { border-bottom: 1pt solid var(--linea); }
+tr { break-inside: avoid; }
+th.n, td.n { text-align: right; padding-right: 0; padding-left: 12pt; white-space: nowrap; }
+td.n { font-family: 'Space Mono'; font-size: 9pt; color: var(--secondario); }
+td.n.forte { font-weight: 700; color: var(--petrolio); }
+
+/* ── Riquadri */
+.riquadro { background: var(--petrolio); color: #fff; border-radius: 8pt; padding: 18pt 20pt 16pt; margin: 4pt 0 22pt; break-inside: avoid; }
+.riquadro h4 { margin: 0 0 8pt; font-size: 11pt; font-weight: 700; color: var(--lime); }
+.riquadro ol, .riquadro ul { margin: 0; padding-left: 18pt; }
+.riquadro li::marker { color: #fff; font-weight: 700; }
+.riquadro p:last-child { margin: 0; }
+.riquadro .pulsante { display: inline-block; margin: 8pt 0 10pt; background: var(--lime); color: var(--petrolio); font-weight: 700; font-size: 11pt; border-radius: 16pt; padding: 8pt 22pt; }
+.riquadro .contatti { font-family: 'Space Mono'; font-size: 9pt; }
+.chiaro { background: var(--fondo); border-radius: 6pt; padding: 12pt 16pt; margin: 4pt 0 16pt; break-inside: avoid; }
+.chiaro p:last-child, .chiaro ul:last-child { margin-bottom: 0; }
+
+/* ── Blocchi da tenere sulla stessa pagina (es. firma + nota finale), e salto pagina a mano */
+.insieme { break-inside: avoid; }
+.nuova-pagina { break-before: page; }
+
+/* ── Firma */
+.firma { display: flex; align-items: center; gap: 16pt; margin: 30pt 0 14pt; break-inside: avoid; }
+.firma img { width: 54pt; height: 54pt; border-radius: 50%; }
+.firma b { display: block; font-family: 'Bricolage'; font-weight: 700; font-size: 12pt; }
+.firma span { display: block; font-size: 9.5pt; color: var(--secondario); }
+.firma code { font-family: 'Space Mono'; font-size: 8.5pt; color: var(--ciano); }

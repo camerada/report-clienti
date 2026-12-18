@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>TITOLO DEL REPORT - sito.it</title>
+<link rel="stylesheet" href="came.css">
+<!-- Piè di pagina: nome del cliente (dalla pagina 2 in poi, con il numero di pagina a destra) -->
+<style>@page { @bottom-left { content: "CAME Comunicazione per NOME CLIENTE"; } }</style>
+</head>
+<body>
+<!-- Modello dei report CAME Comunicazione: stesso aspetto del report mensile del sito (lib/impagina.php).
+     Copiarlo accanto al report (nel repo del cliente), riempirlo, togliere i blocchi che non servono.
+     PDF:  sh ~/github/report-clienti/resoconto/crea-pdf.sh report.html "Report.pdf"
+     Componenti: copertina, h2 + .sotto, .apertura, .kpi (3 numeri), .grafico (colonne), h3,
+     .righe (etichetta mono + testo), .scoperte (punti numerati), .barre, table (.n / .forte),
+     .riquadro (petrolio), .chiaro, .firma, .fonte. Ogni <section class="sezione"> parte su una pagina nuova. -->
+
+<div class="copertina">
+  <div class="sopra"></div>
+  <div class="marchio"><div class="tondo"><img src="logo-came.png" alt=""></div><div><b>CAME Comunicazione</b><span>camecomunicazione.it</span></div></div>
+  <div class="etichetta">Report del sito, PERIODO</div>
+  <h1>Il tuo sito,<br>cosa è successo<br>a MESE</h1>
+  <div class="cliente">NOME CLIENTE<br>sito.it</div>
+  <div class="barra"></div>
+  <!-- con referente: «Preparato per <b>Nome</b><br>da Maurizio Camerada, CAME Comunicazione<br>Genova, data» -->
+  <div class="preparato">Preparato da Maurizio Camerada, CAME Comunicazione<br>Genova, DATA</div>
+</div>
+
+<section>
+<h2>In breve</h2>
+<p class="apertura">Due o tre frasi con il succo del report.</p>
+
+<div class="kpi">
+  <div><b>412</b><span>cosa misura il primo numero</span></div>
+  <div><b>6.120</b><span>cosa misura il secondo</span></div>
+  <div><b>23 + 14</b><span>il terzo ha la riga lime in alto</span></div>
+</div>
+
+<!-- Grafico: altezza barra = valore / massimo x 105pt. .evidenza = lime (il periodo che conta),
+     .vuota = mese senza dati, .media = linea tratteggiata (bottom = media / massimo x 105pt) -->
+<div class="grafico">
+  <div class="titolo">Titolo del grafico, che dice cosa si vede</div>
+  <div class="sottotitolo">Cosa misura, quale periodo</div>
+  <div class="colonne">
+    <div class="media" style="bottom:70pt"><span>media 300</span></div>
+    <div class="col"><div class="val">298</div><div class="barra" style="height:75.9pt"></div></div>
+    <div class="col"><div class="val">356</div><div class="barra" style="height:90.7pt"></div></div>
+    <div class="col vuota"><div class="val">n.d.</div></div>
+    <div class="col evidenza"><div class="val">412</div><div class="barra" style="height:105pt"></div></div>
+  </div>
+  <div class="etichette"><span>Luglio</span><span>Agosto</span><span>Settembre</span><span>Ottobre</span></div>
+  <div class="etichette mono"><span>10</span><span>12</span><span>-</span><span class="forte">20</span></div>
+  <p class="nota">Nota sotto il grafico: fonte, mesi parziali, dati mancanti.</p>
+</div>
+
+<h3 class="grande">Cosa abbiamo fatto, in una riga per punto</h3>
+<div class="righe">
+  <div><span>Analytics</span><span>Testo del punto.</span></div>
+  <div><span>Sitemap</span><span>Testo del punto.</span></div>
+</div>
+<p class="fonte">Fonte dei dati e data di lettura.</p>
+</section>
+
+<section class="sezione">
+<h2>Cosa ci dicono i dati</h2>
+<p class="sotto">Una riga che introduce la sezione.</p>
+<ol class="scoperte">
+  <li><b>Titolo della prima scoperta</b>Spiegazione in due o tre righe.</li>
+  <li><b>Titolo della seconda</b>Spiegazione.</li>
+</ol>
+</section>
+
+<section class="sezione">
+<h2>I numeri del mese</h2>
+<h3>Da dove arrivano le visite</h3>
+<p class="nota">Nota breve sotto il titolo.</p>
+<div class="barre">
+  <!-- larghezza = valore / massimo -->
+  <div>Ricerca su Google<i><i style="width:100%"></i></i><span>271  50%</span></div>
+  <div>Accesso diretto<i><i style="width:51%"></i></i><span>139  26%</span></div>
+</div>
+
+<h3>Come ti hanno contattato dal sito</h3>
+<table>
+  <thead><tr><th></th><th class="n">questo mese</th><th class="n">mese prima</th></tr></thead>
+  <tr><td>Telefonate dal sito</td><td class="n forte">23</td><td class="n">19</td></tr>
+  <tr><td>Messaggi WhatsApp</td><td class="n forte">14</td><td class="n">9</td></tr>
+</table>
+
+<!-- tabella di testo: niente classi, th con width se serve -->
+<table>
+  <thead><tr><th style="width:46%">Prima</th><th>Ora</th></tr></thead>
+  <tr><td>Testo</td><td>Testo</td></tr>
+</table>
+
+<div class="chiaro"><p>Riquadro chiaro per una nota che deve risaltare poco.</p></div>
+</section>
+
+<section class="sezione">
+<h2>Cosa si potrebbe migliorare</h2>
+<p class="sotto">Sono idee nate dai numeri di questo report, da valutare insieme: non partono senza il tuo ok.</p>
+<div class="righe">
+  <div><span>Argomento</span><span>Il consiglio.</span></div>
+</div>
+
+<!-- Riquadro petrolio: richieste, invito a sentirsi. Il pulsante WhatsApp solo nei report al cliente. -->
+<div class="riquadro">
+  <h4>Vuoi approfondire i consigli per metterli in pratica?</h4>
+  <p>Parlane con Maurizio di CAME Comunicazione: scrivimi e vediamo insieme da dove partire.</p>
+  <!-- <a class="pulsante" href="https://wa.me/39...?text=...">Scrivimi su WhatsApp</a> -->
+  <p class="contatti">info@camecomunicazione.it</p>
+</div>
+
+<div class="insieme">
+<div class="firma">
+  <img src="logo-came.png" alt="">
+  <div><b>Maurizio Camerada</b><span>CAME Comunicazione, Genova</span><code>camecomunicazione.it</code></div>
+</div>
+<p class="fonte">Come leggere questi numeri: Google Analytics conta solo chi accetta i cookie statistici, quindi le persone reali sono di più. I dati delle ricerche vengono da Google Search Console.</p>
+</div>
+</section>
+
+</body>
+</html>
