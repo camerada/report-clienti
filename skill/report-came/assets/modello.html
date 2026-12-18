@@ -8,9 +8,9 @@
 <style>@page { @bottom-left { content: "CAME Comunicazione per NOME CLIENTE"; } }</style>
 </head>
 <body>
-<!-- Modello dei report CAME Comunicazione: stesso aspetto del report mensile del sito (lib/impagina.php).
+<!-- Modello dei report CAME Comunicazione: stesso aspetto del report mensile del sito (repo report-clienti, lib/impagina.php).
      Copiarlo accanto al report (nel repo del cliente), riempirlo, togliere i blocchi che non servono.
-     PDF:  sh ~/github/report-clienti/resoconto/crea-pdf.sh report.html "Report.pdf"
+     PDF:  python3 <cartella della skill report-came>/scripts/crea_pdf.py report.html "Report.pdf"
      Componenti: copertina, h2 + .sotto, .apertura, .kpi (3 numeri), .grafico (colonne), h3,
      .righe (etichetta mono + testo), .scoperte (punti numerati), .barre, table (.n / .forte),
      .riquadro (petrolio), .chiaro, .firma, .fonte. Ogni <section class="sezione"> parte su una pagina nuova. -->

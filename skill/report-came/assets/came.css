@@ -1,13 +1,13 @@
-/* Stile dei report CAME Comunicazione: lo stesso del report mensile del sito (lib/impagina.php).
+/* Stile dei report CAME Comunicazione: lo stesso del report mensile del sito (repo report-clienti, lib/impagina.php).
    Misure in punti tipografici come nel motore PDF: pagina A4 595 x 842 pt, margine 56 pt.
    Colori, font e proporzioni vanno tenuti allineati a lib/impagina.php: se cambia uno, cambia l'altro. */
 
-@font-face { font-family: 'Bricolage'; src: url('risorse/Bricolage-ExtraBold.ttf'); font-weight: 800; }
-@font-face { font-family: 'Bricolage'; src: url('risorse/Bricolage-Bold.ttf'); font-weight: 700; }
-@font-face { font-family: 'Inter Tight'; src: url('risorse/InterTight-Regular.ttf'); font-weight: 400; }
-@font-face { font-family: 'Inter Tight'; src: url('risorse/InterTight-Bold.ttf'); font-weight: 700; }
-@font-face { font-family: 'Space Mono'; src: url('risorse/SpaceMono-Regular.ttf'); font-weight: 400; }
-@font-face { font-family: 'Space Mono'; src: url('risorse/SpaceMono-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Bricolage'; src: url('font/Bricolage-ExtraBold.ttf'); font-weight: 800; }
+@font-face { font-family: 'Bricolage'; src: url('font/Bricolage-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Inter Tight'; src: url('font/InterTight-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Inter Tight'; src: url('font/InterTight-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Space Mono'; src: url('font/SpaceMono-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Space Mono'; src: url('font/SpaceMono-Bold.ttf'); font-weight: 700; }
 
 :root {
   --petrolio: #00596D; --ciano: #0092A9; --lime: #A4D233;
