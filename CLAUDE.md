@@ -67,3 +67,18 @@ In locale: `php report.php --cliente=identia --prova --solo-pdf` con `prova/clau
 - `camerada/dojotalentcheck`: landing recruitingagenti + test dojotalentcheck (config.php e vendor/ fuori dal repo).
 - `camerada/claude`: TuoSito/vetrina.si.
 - **Handoff automatico** (22/11/2026, richiesta dell'utente): cartella `.claude/` con soglia di compattazione a 300.000 token (`settings.json`), hook `PreCompact` (copia locale della chat in `.claude/handoff/archivio/`, esclusa da git, e riassunto guidato) e `SessionStart` con matcher `compact` (Claude aggiorna `.claude/HANDOFF.md` e riparte dai prossimi passi), skill `handoff` in `.claude/skills/`. Perché: nelle sessioni lunghe la precisione cala e la compattazione da sola perde dettagli; `HANDOFF.md` resta nel repo e vale da qualsiasi dispositivo. `.claude/.htaccess` nega l'accesso web alla cartella se il repo viene pubblicato su Hostinger. Si usa anche a mano scrivendo «handoff».
+
+## Regola universale: ogni aggiornamento si salva subito
+
+Decisa da Maurizio il 19/12/2026, vale in tutti i suoi progetti. Sta anche in `~/.claude/CLAUDE.md` sul Mac, che le
+sessioni in cloud non leggono: per questo è ripetuta qui. Quando Claude chiude un passo, o l'utente risponde a una
+domanda e qualcosa cambia, **prima di rispondere**:
+
+1. scrive in questo `CLAUDE.md` cosa è cambiato e perché (decisioni comprese);
+2. `git pull --ff-only`, commit dei file toccati (aggiunti uno per uno) e `git push`;
+3. nel messaggio finale una riga dice che è salvato.
+
+Non si aspetta la fine della sessione, e non serve che l'utente lo chieda. La cartella sul Mac (`~/github/<repo>`) si
+mette in pari da sola all'avvio della prossima sessione sul Mac, se è pulita. Limiti: mai su GitHub segreti, dati
+personali o file esclusi da `.gitignore`; se il pull non va liscio ci si ferma e si chiede; se in questa repo un push
+su `main` mette online il sito, il lavoro non ancora approvato va su un ramo, e lo si dice.
