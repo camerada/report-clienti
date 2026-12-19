@@ -82,3 +82,24 @@ Non si aspetta la fine della sessione, e non serve che l'utente lo chieda. La ca
 mette in pari da sola all'avvio della prossima sessione sul Mac, se è pulita. Limiti: mai su GitHub segreti, dati
 personali o file esclusi da `.gitignore`; se il pull non va liscio ci si ferma e si chiede; se in questa repo un push
 su `main` mette online il sito, il lavoro non ancora approvato va su un ramo, e lo si dice.
+
+## Regola universale: ogni lavoro si divide
+
+Decisa da Maurizio il 19/12/2026, vale in tutti i suoi progetti («quando ci sono dei lavori da fare, la sessione deve
+trovare degli agenti, le skill adatte e dividere il compito, per non appesantire e velocizzare»). Sta anche in
+`~/.claude/CLAUDE.md` sul Mac, che le sessioni in cloud non leggono: per questo è ripetuta qui. Prima di cominciare:
+
+1. **Skill:** si guardano le skill disponibili e si usano quelle che c'entrano, invece di fare a mano.
+2. **Divisione:** le parti indipendenti (file diversi, nessuna attesa reciproca) vanno ad **agenti in parallelo**,
+   lanciati nello stesso messaggio: `Explore` per cercare in molti file, `general-purpose` per i compiti a più passi,
+   gli agenti specializzati quando calzano.
+3. **Alla sessione principale** restano le scelte, le domande a Maurizio, l'unione dei risultati, il controllo finale e
+   il commit: così il suo contesto resta leggero.
+4. Ogni agente riceve un incarico chiaro e completo (non vede la chat) e lavora su file suoi; nel browser apre una
+   scheda sua; sui social 2-3 agenti al massimo. **Commit e push li fa solo la sessione principale.**
+5. I lavori piccoli (pochi comandi, un file già noto, una domanda) si fanno direttamente: lì un agente rallenta e
+   consuma di più.
+6. Le orchestrazioni grandi (strumento Workflow, decine di agenti) si propongono con una stima e partono solo dopo il
+   sì di Maurizio.
+
+All'inizio si dice in una riga come si è diviso il lavoro (quali skill, quali agenti).
